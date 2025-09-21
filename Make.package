@@ -1,0 +1,6 @@
+override CLEAN := $(filter-out $(AMREX_HOME), $(CLEAN))
+
+VPATH += $(TOP)/Source
+
+CEXE_headers += cns_prob.H cns_prob_parm.H FCT_advance_box.H Diagnostics.H
+CEXE_sources += cns_prob.cpp cns_prob_parm.cpp FCT_advance_box.cpp Diagnostics.cpp main.cpp
