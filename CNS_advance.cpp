@@ -87,24 +87,24 @@ CNS::advance (Real time, Real dt, int /*iteration*/, int /*ncycle*/)
     S_new.FillBoundary(Geom().periodicity());
     
 
-    if (level == 0) {                  
-      static int last_dumped = -1;
-      if (last_dumped != global_step_counter) {
-        last_dumped = global_step_counter;
+    //if (level == 0) {                  
+      //static int last_dumped = -1;
+      //if (last_dumped != global_step_counter) {
+        //last_dumped = global_step_counter;
 
-        auto const& g = Geom();
-        amrex::GpuArray<Real,AMREX_SPACEDIM> plo{ g.ProbLoArray()[0],  g.ProbLoArray()[1] };
-        amrex::GpuArray<Real,AMREX_SPACEDIM> dxx{ g.CellSizeArray()[0], g.CellSizeArray()[1] };
+       // auto const& g = Geom();
+        //amrex::GpuArray<Real,AMREX_SPACEDIM> plo{ g.ProbLoArray()[0],  g.ProbLoArray()[1] };
+        //amrex::GpuArray<Real,AMREX_SPACEDIM> dxx{ g.CellSizeArray()[0], g.CellSizeArray()[1] };
 
-        HealthCheckAndDumpPatchDat(S_new,
-                                   CNS::h_parm->Rsp,
-                                   /*press_comp=*/-1,       // basýnç alanýn yoksa -1
-                                   global_step_counter,
-                                   /*time=*/time + dt,
-                                   plo, dxx,
-                                   CNS::d_prob_parm);
-      }
-    }
+       // HealthCheckAndDumpPatchDat(S_new,
+                          //         CNS::h_parm->Rsp,
+                           //        /*press_comp=*/-1,       // basýnç alanýn yoksa -1
+                            //       global_step_counter,
+                            //       /*time=*/time + dt,
+                            //       plo, dxx,
+                            //       CNS::d_prob_parm);
+     // }
+    //}
 
     return dt;
 }
